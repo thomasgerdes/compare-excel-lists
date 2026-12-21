@@ -3,7 +3,7 @@ Excel ID-Based Comparator
 =========================
 
 Script Name: Excel ID-Based Comparator
-Script URI: https://github.com/thomasgerdes/excel-id-comparator
+Script URI: https://github.com/thomasgerdes/compare-excel-lists
 Description: A robust Python tool for comparing Excel files based on unique identifiers, highlighting actual data changes rather than positional differences
 Version: 1.0.0
 Author: Thomas Gerdes

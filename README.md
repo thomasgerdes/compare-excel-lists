@@ -1,6 +1,8 @@
-# Excel ID-Based Comparator
+# Compare Excel Lists
 
-A robust Python tool for comparing Excel files based on unique identifiers, highlighting actual data changes rather than positional differences. Perfect for tracking changes in datasets where rows may be inserted, deleted, or reordered.
+Find new, removed and changed entries between two versions of a list. Entries are matched by a unique ID such as a PPN or ISBN, so rows that were inserted, deleted or reordered are not reported as changes.
+
+The project started as a Python tool (Excel ID-Based Comparator) and now also has a web version.
 
 **Author**: Thomas Gerdes  
 **Version**: 2.0.0  
@@ -8,15 +10,15 @@ A robust Python tool for comparing Excel files based on unique identifiers, high
 
 ## Web version
 
-🔗 **[Open the tool in your browser](https://tools.thomasgerdes.de/excel-id-comparator/)**
+🔗 **[Open the tool in your browser](https://tools.thomasgerdes.de/compare-excel-lists/)**
 
 The web version (`index.html`, `app.js`, `style.css`) needs no installation and runs entirely in the browser: the files are read and processed locally, nothing is uploaded.
 
 1. **Load both files** – the old version (reference) and the new version, as `.xlsx` or `.csv`.
 2. **Choose the ID column** – the sheet and a column such as PPN, ISBN or ID are detected automatically and can be changed.
-3. **Review the differences** – changed values, new records and removed records are listed in the browser and can be downloaded as an Excel report.
+3. **Review the differences** – changed cells, new entries and removed entries are listed in the browser and can be downloaded as an Excel report.
 
-The report has four sheets: a summary, every changed value with its old and new content, the new version with a comparison column and the changes highlighted, and the removed records. Columns are matched by name; columns that exist in only one file are listed but not compared. Duplicate IDs and rows without an ID are reported.
+The report has four sheets: a summary, every changed cell with its old and new content, the new version with a comparison column and the changes highlighted, and the removed entries. Columns are matched by name; columns that exist in only one file are listed but not compared. Duplicate IDs and rows without an ID are reported.
 
 The web version has no external dependencies.
 
@@ -51,8 +53,8 @@ The original command-line tool is still included as `excel_id_comparator.py`.
 
 ```bash
 # Clone or download the repository
-git clone https://github.com/thomasgerdes/excel-id-comparator.git
-cd excel-id-comparator
+git clone https://github.com/thomasgerdes/compare-excel-lists.git
+cd compare-excel-lists
 
 # Install dependencies
 pip install pandas openpyxl numpy

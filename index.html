@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excel ID Comparator</title>
+<title>Compare Excel Lists</title>
 <meta name="author" content="Thomas Gerdes">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<meta name="description" content="Compares two versions of a spreadsheet by a unique ID and shows which records were added, removed or changed. Open source, runs entirely in the browser.">
+<meta name="description" content="Finds new, removed and changed entries between two versions of a list in Excel or CSV. Open source, runs entirely in the browser.">
 <meta name="keywords" content="Excel, compare, spreadsheet, diff, library, ID, PPN, ISBN">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Excel ID Comparator">
-<meta property="og:description" content="Compares two versions of a spreadsheet by a unique ID and shows what was added, removed or changed. Open source, runs in the browser.">
-<meta property="og:url" content="https://tools.thomasgerdes.de/excel-id-comparator/">
-<meta property="og:image" content="https://tools.thomasgerdes.de/excel-id-comparator/og-image.jpg">
+<meta property="og:title" content="Compare Excel Lists">
+<meta property="og:description" content="Find new, removed and changed entries between two versions of a list. Open source, runs in the browser.">
+<meta property="og:url" content="https://tools.thomasgerdes.de/compare-excel-lists/">
+<meta property="og:image" content="https://tools.thomasgerdes.de/compare-excel-lists/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
@@ -24,8 +24,8 @@
 </header>
 
 <main class="wrap">
-  <h1>Excel ID Comparator</h1>
-  <p class="lead">Compare two versions of a spreadsheet by a unique ID and see which records were added, removed or changed.</p>
+  <h1>Compare Excel Lists</h1>
+  <p class="lead">Find new, removed and changed entries between two versions of a list.</p>
 
   <section class="step" id="step-load">
     <h2><span class="num">1</span> Load both files</h2>
@@ -51,7 +51,7 @@
 
   <section class="step" id="step-settings" hidden>
     <h2><span class="num">2</span> Choose the ID column</h2>
-    <p class="hint">Rows are matched by this column, so it does not matter if rows were moved, inserted or deleted. Pick a column whose values are unique, such as a PPN, ISBN or inventory number.</p>
+    <p class="hint">Entries are matched by this column, so it does not matter if rows were moved, inserted or deleted. Pick a column whose values are unique, such as a PPN, ISBN or inventory number.</p>
     <div class="settings">
       <label id="sheet-old-wrap" hidden>Sheet in old version <select id="sheet-old"></select></label>
       <label id="sheet-new-wrap" hidden>Sheet in new version <select id="sheet-new"></select></label>
@@ -77,12 +77,12 @@
 
   <section class="about">
     <h2>About</h2>
-    <p>This tool compares two versions of a table record by record instead of row by row. Each row is identified by the value in the ID column, so a record that moved to another row is not reported as a change. Only real differences remain: new records, removed records and changed values.</p>
+    <p>This tool compares two versions of a list entry by entry instead of row by row. Each entry is identified by the value in the ID column, so an entry that moved to another row is not reported as a change. Only real differences remain: new entries, removed entries and changed cells.</p>
     <p><strong>Typical uses:</strong> journal subscription lists from two years, collection or holdings exports, licence lists from a consortium, or any other list that is exported again and again.</p>
-    <p><strong>The report</strong> is an Excel file with four sheets: a summary, a list of every changed value with its old and new content, the new version with a comparison column and the changes highlighted (changed values in red, new records in green), and the removed records.</p>
+    <p><strong>The report</strong> is an Excel file with four sheets: a summary, a list of every changed cell with its old and new content, the new version with a comparison column and the changes highlighted (changed cells in red, new entries in green), and the removed entries.</p>
     <p><strong>Expected input:</strong> two .xlsx or .csv files with column names in the first row. Columns are matched by name; columns that exist in only one file are listed but not compared.</p>
     <p><strong>Privacy:</strong> the files are read and processed in your browser only. Nothing is uploaded or stored.</p>
-    <p class="source-link"><a href="https://github.com/thomasgerdes/excel-id-comparator">Source code on GitHub</a> (<a href="https://github.com/thomasgerdes/excel-id-comparator/blob/main/LICENSE">MIT License</a>)</p>
+    <p class="source-link"><a href="https://github.com/thomasgerdes/compare-excel-lists">Source code on GitHub</a> (<a href="https://github.com/thomasgerdes/compare-excel-lists/blob/main/LICENSE">MIT License</a>)</p>
   </section>
 </main>
 

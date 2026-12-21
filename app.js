@@ -1,5 +1,5 @@
-/* Excel ID Comparator – compares two versions of a spreadsheet record by
-   record, matched by a unique ID. Everything runs in the browser. */
+/* Compare Excel Lists – compares two versions of a list entry by entry,
+   matched by a unique ID. Everything runs in the browser. */
 "use strict";
 
 /* ---------- Settings ---------- */
@@ -425,7 +425,7 @@ function buildReport(res, ctx) {
   const H = (v) => ({ v, s: S.header });
 
   const summary = [
-    [P("Excel ID comparison", S.title)],
+    [P("Compare Excel Lists – report", S.title)],
     [],
     [P("Old version", S.label), P(ctx.oldName)],
     [P("New version", S.label), P(ctx.newName)],
@@ -436,13 +436,13 @@ function buildReport(res, ctx) {
     [P("Created", S.label), P(ctx.created)],
     [],
     [P("Result", S.label)],
-    [P("Changed records", S.changed), P(res.changed.length)],
-    [P("Changed values", S.changed), P(res.changed.reduce((n, c) => n + c.diffs.length, 0))],
-    [P("New records", S.added), P(res.added.length)],
-    [P("Removed records", S.removed), P(res.removed.length)],
-    [P("Unchanged records", S.label), P(res.unchanged)],
-    [P("Records in old version", S.label), P(res.oldCount)],
-    [P("Records in new version", S.label), P(res.newCount)],
+    [P("Changed entries", S.changed), P(res.changed.length)],
+    [P("Changed cells", S.changed), P(res.changed.reduce((n, c) => n + c.diffs.length, 0))],
+    [P("New entries", S.added), P(res.added.length)],
+    [P("Removed entries", S.removed), P(res.removed.length)],
+    [P("Unchanged entries", S.label), P(res.unchanged)],
+    [P("Entries in old version", S.label), P(res.oldCount)],
+    [P("Entries in new version", S.label), P(res.newCount)],
   ];
   const notes = warningTexts(res);
   if (notes.length) {
@@ -450,9 +450,9 @@ function buildReport(res, ctx) {
     for (const n of notes) summary.push([P(n)]);
   }
   summary.push([], [P("Sheets in this report", S.label)],
-    [P("Changes"), P("Every changed value with its old and new content")],
-    [P("New version"), P("The new file with a comparison column; changed values in red, new records in green")],
-    [P("Removed"), P("Records that are in the old version only")]);
+    [P("Changes"), P("Every changed cell with its old and new content")],
+    [P("New version"), P("The new file with a comparison column; changed cells in red, new entries in green")],
+    [P("Removed"), P("Entries that are in the old version only")]);
 
   const changes = [[H(res.idName), H("Column"), H("Old value"), H("New value")]];
   for (const c of res.changed) {
@@ -608,13 +608,13 @@ function renderResult() {
   $("step-result").hidden = false;
   const values = res.changed.reduce((n, c) => n + c.diffs.length, 0);
   $("summary").replaceChildren(
-    count("changed", res.changed.length, res.changed.length === 1 ? "changed record" : "changed records"),
-    count("new", res.added.length, res.added.length === 1 ? "new record" : "new records"),
-    count("removed", res.removed.length, res.removed.length === 1 ? "removed record" : "removed records"),
+    count("changed", res.changed.length, res.changed.length === 1 ? "changed entry" : "changed entries"),
+    count("new", res.added.length, res.added.length === 1 ? "new entry" : "new entries"),
+    count("removed", res.removed.length, res.removed.length === 1 ? "removed entry" : "removed entries"),
     count("", res.unchanged, "unchanged"),
   );
   if (values > res.changed.length) {
-    $("summary").firstChild.querySelector("span").textContent += ` (${plural(values, "value", "values")})`;
+    $("summary").firstChild.querySelector("span").textContent += ` (${plural(values, "cell", "cells")})`;
   }
   $("warnings").replaceChildren(...warningTexts(res).map(t => el("p", { class: "status warn" }, t)));
 
@@ -673,12 +673,12 @@ function renderTable() {
   }
   if (total === 0) {
     const what = { changed: "changed", new: "new", removed: "removed" }[state.tab];
-    wrap.replaceChildren(el("p", { class: "empty-note" }, `No ${what} records.`));
+    wrap.replaceChildren(el("p", { class: "empty-note" }, `No ${what} entries.`));
   } else {
     wrap.replaceChildren(table);
   }
   $("result-note").textContent = total > MAX_ROWS_SHOWN
-    ? `Showing the first ${MAX_ROWS_SHOWN.toLocaleString("en")} of ${total.toLocaleString("en")} records. The report contains all of them.`
+    ? `Showing the first ${MAX_ROWS_SHOWN.toLocaleString("en")} of ${total.toLocaleString("en")} entries. The report contains all of them.`
     : "";
 }
 
