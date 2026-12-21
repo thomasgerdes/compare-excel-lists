@@ -3,8 +3,26 @@
 A robust Python tool for comparing Excel files based on unique identifiers, highlighting actual data changes rather than positional differences. Perfect for tracking changes in datasets where rows may be inserted, deleted, or reordered.
 
 **Author**: Thomas Gerdes  
-**Version**: 1.0.0  
+**Version**: 2.0.0  
 **License**: MIT
+
+## Web version
+
+🔗 **[Open the tool in your browser](https://tools.thomasgerdes.de/excel-id-comparator/)**
+
+The web version (`index.html`, `app.js`, `style.css`) needs no installation and runs entirely in the browser: the files are read and processed locally, nothing is uploaded.
+
+1. **Load both files** – the old version (reference) and the new version, as `.xlsx` or `.csv`.
+2. **Choose the ID column** – the sheet and a column such as PPN, ISBN or ID are detected automatically and can be changed.
+3. **Review the differences** – changed values, new records and removed records are listed in the browser and can be downloaded as an Excel report.
+
+The report has four sheets: a summary, every changed value with its old and new content, the new version with a comparison column and the changes highlighted, and the removed records. Columns are matched by name; columns that exist in only one file are listed but not compared. Duplicate IDs and rows without an ID are reported.
+
+The web version has no external dependencies.
+
+## Python version
+
+The original command-line tool is still included as `excel_id_comparator.py`.
 
 ## Features
 
@@ -104,6 +122,10 @@ The tool generates an Excel report with:
 Data auditing, version control, quality assurance, compliance documentation, collaboration reviews, database migrations, master data management.
 
 ## Version History
+
+- **2.0.0**: Web version that runs in the browser
+  - Matching by column name, report sheet with every changed value
+  - Notes on duplicate IDs, rows without an ID and columns in only one file
 
 - **1.0.0**: Initial release with core comparison functionality
   - ID-based comparison engine
