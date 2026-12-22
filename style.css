@@ -35,7 +35,7 @@ a { color: var(--link); }
 a:hover { text-decoration: none; }
 a:focus-visible { text-decoration: underline dashed; }
 
-.site-header { padding: 24px clamp(1.5rem, 5vw, 2rem) 0; text-align: right; color: var(--muted); font-size: var(--fs-small); }
+.site-header { max-width: calc(920px + 2 * clamp(1.5rem, 5vw, 2rem)); margin: 0 auto; padding: 24px clamp(1.5rem, 5vw, 2rem) 0; text-align: right; color: var(--muted); font-size: var(--fs-small); }
 .site-header a { color: var(--muted); }
 main.wrap { padding-top: 48px; }
 h1 { font-size: clamp(1.976rem, 1.976rem + ((1vw - 0.2rem) * 2.771), 3.5rem); font-weight: 400; line-height: 1.2; margin: 0 0 12px; }
